@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>免開車也能玩！台中山海線鐵道慢活一日遊</title>
+  <meta name="description" content="整合台中山線（豐原、后里、東勢）與海線（清水、大甲、沙鹿）鐵道文化、高美濕地夕陽與保姆級交通攻略。" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: {
+              50: '#f2f7f4',
+              100: '#dfece3',
+              600: '#2d6a4f',
+              700: '#1b4332',
+              800: '#143326',
+            },
+            sunset: {
+              50: '#fff7ed',
+              100: '#ffedd5',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .hero-bg-layer {
+      background-size: cover;
+      background-position: center;
+      transition: background-image 0.6s ease-in-out;
+    }
+    .page-fixed-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -20;
+      background-image: url('./20261124021104_IMG_9844.JPG');
+      background-size: cover;
+      background-position: center;
+      filter: saturate(0.85);
+    }
+    .page-fixed-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -10;
+      background: linear-gradient(180deg, rgba(20, 24, 28, 0.78) 0%, rgba(28, 25, 23, 0.86) 100%);
+    }
+  </style>
+</head>
+<body class="text-stone-800 font-sans antialiased relative min-h-screen">
+
+  <!-- 全站固定背景圖與遮罩 -->
+  <div class="page-fixed-bg" aria-hidden="true"></div>
+  <div class="page-fixed-overlay" aria-hidden="true"></div>
+
+  <!-- 導覽列 -->
+  <nav class="sticky top-0 z-40 bg-stone-950/80 backdrop-blur-md border-b border-white/15 text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-bold text-lg text-white">
+        <span class="inline-block w-3 h-3 rounded-full bg-forest-600"></span>
+        <span class="inline-block w-3 h-3 rounded-full bg-sunset-500 -ml-3"></span>
+        台中山海線慢活遊
+      </a>
+      <div class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-200">
+        <a href="#intro" class="hover:text-green-300 transition">雙線亮點</a>
+        <a href="#attractions" class="hover:text-orange-300 transition">景點介紹</a>
+        <a href="#motivation" class="hover:text-green-300 transition">創作動機</a>
+        <a href="#audience" class="hover:text-orange-300 transition">目標受眾</a>
+        <a href="#timing" class="hover:text-orange-300 transition">旅遊時機</a>
+        <button onclick="cycleBg()" class="px-3 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold transition">
+          切換背景圖
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero 主視覺（含背景圖輪播） -->
+  <header id="heroSection" class="hero-bg-layer relative text-white py-24 px-4 overflow-hidden" style="background-image: url('./20261113165658_IMG_9362 (1).jpg');">
+    <div class="absolute inset-0 bg-gradient-to-br from-forest-800/80 via-stone-950/65 to-sunset-700/75"></div>
+    <div class="relative max-w-5xl mx-auto text-center">
+      <span class="inline-block px-4 py-1.5 rounded-full bg-white/20 backdrop-blur text-sm font-medium mb-6">
+        🚆 鐵道迷與踏青族的保姆級攻略
+      </span>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+        免開車也能玩！<br class="sm:hidden" />山海線一日遊
+      </h1>
+      <p class="text-lg sm:text-xl text-stone-100 max-w-2xl mx-auto mb-10 leading-relaxed">
+        探索大台中獨特的山海鐵道交會記憶。從<strong class="text-green-200">豐原、后里綠意山城</strong>到<strong class="text-orange-200">清水、大甲落日海線</strong>，一次掌握交通轉乘、秘境打卡與節慶指南。
+      </p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#attractions" class="px-6 py-3 rounded-xl bg-white text-forest-800 font-bold shadow-lg hover:bg-stone-100 transition">
+          熱門景點介紹
+        </a>
+        <a href="#timing" class="px-6 py-3 rounded-xl bg-sunset-600 text-white font-bold shadow-lg hover:bg-sunset-500 transition">
+          查看最佳旅遊時機
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-24">
+
+    <!-- 一、推廣旅遊-台中山海線景點 -->
+    <section id="intro">
+      <div class="text-center mb-12">
+        <span class="text-orange-300 font-bold text-sm tracking-widest uppercase">01 / Overview</span>
+        <h2 class="text-3xl font-bold text-white mt-1">推廣旅遊：台中山海線景點</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- 山線 -->
+        <div class="relative overflow-hidden bg-forest-50/95 backdrop-blur border border-forest-100 rounded-2xl p-6 shadow-lg flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-forest-600 text-white flex items-center justify-center text-2xl mb-4">🌲</div>
+          <h3 class="text-xl font-bold text-forest-800 mb-3">山線（豐原、后里、東勢）</h3>
+          <p class="text-stone-700 leading-relaxed text-sm mb-4">
+            結合舊山線鐵道文化、東豐綠廊自行車道、林業歷史與山城自然風光，打造綠意盎然的慢活體驗。
+          </p>
+          <ul class="text-sm text-forest-800 space-y-1.5 font-medium mb-6 flex-1">
+            <li>• 后里鐵馬道 &amp; 后里馬場</li>
+            <li>• 舊山線鐵道與木造車站</li>
+            <li>• 交通指引與一日遊／二日遊規劃</li>
+          </ul>
+          <a href="#attractions" class="inline-block text-center py-2.5 px-4 rounded-xl bg-forest-600 hover:bg-forest-700 text-white text-sm font-bold transition">
+            查看山線景點 →
+          </a>
+        </div>
+
+        <!-- 海線 -->
+        <div class="relative overflow-hidden bg-sunset-50/95 backdrop-blur border border-sunset-100 rounded-2xl p-6 shadow-lg flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-sunset-500 text-white flex items-center justify-center text-2xl mb-4">🌅</div>
+          <h3 class="text-xl font-bold text-sunset-700 mb-3">海線（清水、大甲、沙鹿）</h3>
+          <p class="text-stone-700 leading-relaxed text-sm mb-4">
+            聚焦海線車站（如清水、追分）的日式木造建築美學、高美濕地夕陽生態與在地特色小吃。
+          </p>
+          <ul class="text-sm text-sunset-700 space-y-1.5 font-medium mb-6 flex-1">
+            <li>• 高美濕地夕陽 &amp; 鰲峰山觀景台</li>
+            <li>• 追分成功等日式木造車站</li>
+            <li>• 大甲鎮瀾宮宗教文化</li>
+          </ul>
+          <a href="#attractions" class="inline-block text-center py-2.5 px-4 rounded-xl bg-sunset-500 hover:bg-sunset-600 text-white text-sm font-bold transition">
+            查看海線景點 →
+          </a>
+        </div>
+
+        <!-- 數位傳播 -->
+        <div class="relative overflow-hidden bg-white/95 backdrop-blur border border-stone-200 rounded-2xl p-6 shadow-lg flex flex-col">
+          <div class="w-12 h-12 rounded-xl bg-stone-800 text-white flex items-center justify-center text-2xl mb-4">📱</div>
+          <h3 class="text-xl font-bold text-stone-900 mb-3">永續觀光與數位傳播</h3>
+          <p class="text-stone-700 leading-relaxed text-sm mb-4">
+            透過響應式觀光推廣網站與數位地圖懶人包，降低自由行資訊門檻，平衡大台中區域觀光發展。
+          </p>
+          <ul class="text-sm text-stone-700 space-y-1.5 font-medium mb-6 flex-1">
+            <li>• 適合手機與電腦的直覺導覽介面</li>
+            <li>• 多媒體動態與靜態影像紀錄</li>
+            <li>• 視覺化交通動線與景點串聯圖表</li>
+          </ul>
+          <a href="https://travel.taichung.gov.tw/" target="_blank" rel="noopener noreferrer" class="inline-block text-center py-2.5 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-sm font-bold transition">
+            大玩台中官網 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 熱門觀光景點快速連結區（背景插入 R66 機車頭運送照） -->
+    <section id="attractions" class="relative overflow-hidden rounded-3xl p-8 md:p-12 shadow-xl border border-white/20">
+      <div class="absolute inset-0 bg-cover bg-center opacity-25" style="background-image: url('./20261124103843_IMG_0113.JPG');"></div>
+      <div class="relative bg-white/92 backdrop-blur-md rounded-2xl p-6 md:p-8">
+        <div class="text-center mb-10">
+          <span class="text-sunset-600 font-bold text-sm tracking-widest uppercase">Attractions</span>
+          <h2 class="text-3xl font-bold text-stone-900 mt-1">熱門觀光景點介紹</h2>
+          <p class="text-stone-500 text-sm mt-2">點擊下方按鈕即可開啟該景點的詳細介紹與旅遊資訊</p>
+        </div>
+
+        <div class="space-y-8">
+          <!-- 山線景點按鈕 -->
+          <div>
+            <h3 class="text-lg font-bold text-forest-800 mb-4 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-forest-600"></span> 山線精選景點
+            </h3>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/120" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-forest-50 border border-forest-100 hover:bg-forest-600 hover:text-white text-forest-800 font-bold transition group">
+                <span>🚴 后豐鐵馬道</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/121" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-forest-50 border border-forest-100 hover:bg-forest-600 hover:text-white text-forest-800 font-bold transition group">
+                <span>🌳 東豐自行車綠廊</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/118" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-forest-50 border border-forest-100 hover:bg-forest-600 hover:text-white text-forest-800 font-bold transition group">
+                <span>🐴 后里馬場</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+              <a href="https://www.google.com/search?q=新社花海+景點介紹" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-forest-50 border border-forest-100 hover:bg-forest-600 hover:text-white text-forest-800 font-bold transition group">
+                <span>🌸 新社花海</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/85" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-forest-50 border border-forest-100 hover:bg-forest-600 hover:text-white text-forest-800 font-bold transition group">
+                <span>♨️ 谷關溫泉區</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/128" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-forest-50 border border-forest-100 hover:bg-forest-600 hover:text-white text-forest-800 font-bold transition group">
+                <span>🚉 泰安舊火車站</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- 海線景點按鈕 -->
+          <div>
+            <h3 class="text-lg font-bold text-sunset-700 mb-4 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sunset-500"></span> 海線精選景點
+            </h3>
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/70" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-sunset-50 border border-sunset-100 hover:bg-sunset-500 hover:text-white text-sunset-700 font-bold transition group">
+                <span>🌅 高美濕地</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/56" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-sunset-50 border border-sunset-100 hover:bg-sunset-500 hover:text-white text-sunset-700 font-bold transition group">
+                <span>🏮 大甲鎮瀾宮</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/73" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-sunset-50 border border-sunset-100 hover:bg-sunset-500 hover:text-white text-sunset-700 font-bold transition group">
+                <span>🌄 鰲峰山觀景平台</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/49" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-sunset-50 border border-sunset-100 hover:bg-sunset-500 hover:text-white text-sunset-700 font-bold transition group">
+                <span>🎫 追分火車站</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+              <a href="https://www.google.com/search?q=台中港+景點介紹" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-sunset-50 border border-sunset-100 hover:bg-sunset-500 hover:text-white text-sunset-700 font-bold transition group">
+                <span>⚓ 台中港／三井 Outlet</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+              <a href="https://www.google.com/search?q=台中草悟道+景點介紹" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-xl bg-sunset-50 border border-sunset-100 hover:bg-sunset-500 hover:text-white text-sunset-700 font-bold transition group">
+                <span>🎷 台中草悟道</span>
+                <span class="text-sm opacity-70 group-hover:opacity-100">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 二、創作動機 -->
+    <section id="motivation" class="bg-white/95 backdrop-blur rounded-3xl p-8 md:p-12 shadow-lg border border-stone-200">
+      <div class="mb-8">
+        <span class="text-forest-600 font-bold text-sm tracking-widest uppercase">02 / Motivation</span>
+        <h2 class="text-3xl font-bold text-stone-900 mt-1">創作動機</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-forest-700 flex items-center gap-2">
+            <span>🛤️</span> 獨特的地理紋理與山海交會的鐵道記憶
+          </h3>
+          <p class="text-stone-600 text-sm leading-relaxed">
+            台中擁有全台少見同時具備「山線」與「海線」鐵道支線交會的特色（如海線五寶車站、山線舊軌），鐵道本身就是一條活的歷史廊道。
+          </p>
+          <ul class="space-y-2 text-sm text-stone-700">
+            <li><strong>歷史人文交織（海線）：</strong>保留日治時期保存完好的木造車站建築，見證早期貨物集散的經濟歷史。</li>
+            <li><strong>歷史人文交織（山線）：</strong>承載大雪山林業開發與早期磚窯、木材集散的記憶。</li>
+            <li><strong>城鄉風貌對比：</strong>從海線的高美夕陽、風力發電風車，到山線的鐵馬道綠蔭與客庄文化，在短時間內展現極大反差。</li>
+          </ul>
+        </div>
+        <div class="space-y-4">
+          <h3 class="text-xl font-bold text-sunset-600 flex items-center gap-2">
+            <span>🎯</span> 瞄準三大痛點與多元客群的需求
+          </h3>
+          <ul class="space-y-3 text-sm text-stone-700">
+            <li class="p-3 bg-stone-50 rounded-xl border border-stone-100">
+              <strong>滿足輕旅行與鐵道迷需求：</strong>提供兼具深度旅遊、鐵道攝影及漫步空間的去處。
+            </li>
+            <li class="p-3 bg-stone-50 rounded-xl border border-stone-100">
+              <strong>解決交通資訊碎片化：</strong>整合跨度大的山海線公車與鐵路轉乘資訊，提供「保姆級」指引，節省蒐集資料時間。
+            </li>
+            <li class="p-3 bg-stone-50 rounded-xl border border-stone-100">
+              <strong>多元客群對應：</strong>無論是喜愛生態導覽的情侶與家庭，或是喜愛老車站建築的攝影與人文愛好者皆能適用。
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 三、目標受眾與使用需求 -->
+    <section id="audience">
+      <div class="text-center mb-12">
+        <span class="text-orange-300 font-bold text-sm tracking-widest uppercase">03 / Target Audience</span>
+        <h2 class="text-3xl font-bold text-white mt-1">目標受眾與使用需求</h2>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-sky-50/95 backdrop-blur border border-sky-200 rounded-2xl p-8 shadow-lg">
+          <h3 class="text-2xl font-bold text-sky-900 mb-2">目標受眾</h3>
+          <p class="text-sky-700 font-bold mb-6">「鐵道迷與享受出外踏青的人」</p>
+          <ul class="space-y-3 text-stone-700 text-sm leading-relaxed">
+            <li class="flex gap-2"><span>✔</span> 熱衷於造訪車站、捕捉鐵道歷史與山海線人文風景。</li>
+            <li class="flex gap-2"><span>✔</span> 尋找台中非都會打卡秘境（如高美濕地夕陽、東豐綠廊單車遊）。</li>
+            <li class="flex gap-2"><span>✔</span> 追求交通動線明確、行程節奏舒適的假日慢活一日遊。</li>
+          </ul>
+        </div>
+        <div class="bg-indigo-50/95 backdrop-blur border border-indigo-200 rounded-2xl p-8 shadow-lg">
+          <h3 class="text-2xl font-bold text-indigo-900 mb-6">使用需求</h3>
+          <ul class="space-y-4 text-stone-700 text-sm leading-relaxed">
+            <li>
+              <strong class="text-indigo-900 block mb-0.5">• 解決交通資訊碎片化</strong>
+              整合公車班次、鐵路轉乘與停車資訊的「保姆級」交通攻略。
+            </li>
+            <li>
+              <strong class="text-indigo-900 block mb-0.5">• 高效決策與動線規劃</strong>
+              快速掌握山海線景點串聯、建議停留時間與在地美食推薦。
+            </li>
+            <li>
+              <strong class="text-indigo-900 block mb-0.5">• 沉浸式視覺美感</strong>
+              透過高畫質影像與地圖，行前快速預覽路線與景點風貌。
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 四、旅遊時機（背景插入彩繪列車照） -->
+    <section id="timing" class="relative overflow-hidden text-white rounded-3xl p-8 md:p-12 shadow-xl border border-white/15">
+      <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('./20261113165658_IMG_9362 (1).jpg');"></div>
+      <div class="absolute inset-0 bg-stone-950/80 backdrop-blur-[2px]"></div>
+      <div class="relative">
+        <div class="text-center mb-10">
+          <span class="text-sunset-500 font-bold text-sm tracking-widest uppercase">04 / Best Timing</span>
+          <h2 class="text-3xl font-bold mt-1">旅遊時機與文化節慶</h2>
+        </div>
+        <div class="grid md:grid-cols-2 gap-8">
+          <!-- 推薦季節 -->
+          <div class="space-y-6">
+            <h3 class="text-xl font-bold text-stone-100 border-b border-stone-700 pb-2">推薦季節／月份</h3>
+            <div class="bg-stone-900/85 rounded-2xl p-5 border-l-4 border-sunset-500">
+              <h4 class="font-bold text-lg text-orange-300 mb-2">海線落日（秋季 9月～11月｜每日 16:30～18:00）</h4>
+              <p class="text-sm text-stone-300 mb-1"><strong>地點：</strong>高美濕地、台中港、鰲峰山觀景平台</p>
+              <p class="text-sm text-stone-300 mb-3"><strong>優點：</strong>夕陽能見度佳、秋季海風清爽、氣溫舒適。</p>
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/70" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold px-3 py-1.5 rounded-lg bg-sunset-600 hover:bg-sunset-500 text-white transition">高美濕地介紹 ↗</a>
+            </div>
+            <div class="bg-stone-900/85 rounded-2xl p-5 border-l-4 border-forest-600">
+              <h4 class="font-bold text-lg text-green-300 mb-2">山線景點（春季 3月～5月｜每日 09:00～11:00）</h4>
+              <p class="text-sm text-stone-300 mb-1"><strong>地點：</strong>后里鐵馬道、新社花海、谷關溫泉區</p>
+              <p class="text-sm text-stone-300 mb-3"><strong>優點：</strong>春季氣溫適合出遊，自然景觀呈現綠意盎然。</p>
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/120" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold px-3 py-1.5 rounded-lg bg-forest-600 hover:bg-forest-700 text-white transition">后豐鐵馬道介紹 ↗</a>
+            </div>
+          </div>
+          <!-- 特殊文化節慶 -->
+          <div class="space-y-6">
+            <h3 class="text-xl font-bold text-stone-100 border-b border-stone-700 pb-2">特殊文化節慶</h3>
+            <div class="bg-stone-900/85 rounded-2xl p-5">
+              <h4 class="font-bold text-lg text-amber-300 mb-2">大甲媽祖遶境進香（每年約國曆 4 月）</h4>
+              <p class="text-sm text-stone-300 mb-1"><strong>地點：</strong>大甲鎮瀾宮</p>
+              <p class="text-sm text-stone-300 mb-3"><strong>特色：</strong>一年一度的盛大宗教節慶、傳統藝陣文化、人情味濃厚的茶水站。</p>
+              <a href="https://travel.taichung.gov.tw/zh-tw/attractions/intro/56" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white transition">鎮瀾宮介紹 ↗</a>
+            </div>
+            <div class="bg-stone-900/85 rounded-2xl p-5">
+              <h4 class="font-bold text-lg text-sky-300 mb-2">台中爵士音樂節（每年 10 月中旬）</h4>
+              <p class="text-sm text-stone-300 mb-1"><strong>地點：</strong>台中草悟道</p>
+              <p class="text-sm text-stone-300 mb-3"><strong>特色：</strong>全台最具代表性的音樂會之一，坐在草地上享受音樂。</p>
+              <a href="https://www.google.com/search?q=台中爵士音樂節+草悟道" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white transition">爵士音樂節資訊 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="bg-stone-950/90 text-stone-400 text-sm py-8 text-center border-t border-white/10">
+    <p>© 2026 台中山海線觀光推廣專案｜免開車也能玩！山海線一日遊</p>
+  </footer>
+
+  <!-- AI 智慧旅遊小幫手浮動按鈕與視窗 -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <div id="chatBox" class="hidden mb-3 w-80 bg-white rounded-2xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col">
+      <div class="bg-forest-700 text-white px-4 py-3 flex items-center justify-between">
+        <span class="font-bold text-sm">🤖 AI 智慧旅遊小幫手</span>
+        <button onclick="toggleChat()" class="text-white/80 hover:text-white text-lg leading-none">&times;</button>
+      </div>
+      <div id="chatMessages" class="p-4 h-64 overflow-y-auto space-y-3 text-sm bg-stone-50">
+        <div class="bg-white border border-stone-200 rounded-xl p-3 text-stone-700">
+          您好！我是台中山海線 AI 旅遊小幫手，請問想了解「山線」、「海線」、「旅遊時機」還是「節慶」呢？
+        </div>
+      </div>
+      <div class="p-2 border-t border-stone-200 flex gap-2 bg-white">
+        <input id="chatInput" type="text" placeholder="輸入問題，例如：海線..." class="flex-1 px-3 py-1.5 text-sm border border-stone-300 rounded-lg focus:outline-none focus:border-forest-600" onkeypress="if(event.key==='Enter') sendMessage()" />
+        <button onclick="sendMessage()" class="px-3 py-1.5 bg-sunset-500 text-white text-sm font-bold rounded-lg hover:bg-sunset-600">送出</button>
+      </div>
+    </div>
+    <button onclick="toggleChat()" class="ml-auto flex items-center gap-2 bg-forest-700 hover:bg-forest-600 text-white px-5 py-3 rounded-full shadow-lg font-bold text-sm transition">
+      <span>💬</span> 問問 AI 小幫手
+    </button>
+  </div>
+
+  <script>
+    const bgImages = [
+      './20261113165658_IMG_9362 (1).jpg',
+      './20261124103843_IMG_0113.JPG',
+      './20261124021104_IMG_9844.JPG'
+    ];
+    let bgIndex = 0;
+
+    function cycleBg() {
+      bgIndex = (bgIndex + 1) % bgImages.length;
+      const nextUrl = bgImages[bgIndex];
+      document.getElementById('heroSection').style.backgroundImage = `url('${nextUrl}')`;
+      document.querySelector('.page-fixed-bg').style.backgroundImage = `url('${nextUrl}')`;
+    }
+
+    function toggleChat() {
+      document.getElementById('chatBox').classList.toggle('hidden');
+    }
+
+    function sendMessage() {
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const box = document.getElementById('chatMessages');
+      box.innerHTML += `<div class="bg-forest-600 text-white rounded-xl p-2.5 ml-8 text-right">${text}</div>`;
+
+      let reply = '您可以試著問我「山線景點」、「海線落日」、「大甲媽祖」或「爵士音樂節」喔！';
+      if (text.includes('山線')) {
+        reply = '山線推薦「豐原、后里、東勢」一帶，如后里鐵馬道、新社花海與舊山線鐵道文化。最適合春季 3–5 月（09:00–11:00）前往！';
+      } else if (text.includes('海線') || text.includes('落日') || text.includes('高美')) {
+        reply = '海線推薦高美濕地、台中港、鰲峰山觀景平台，以及追分、清水等日式木造車站。最適合秋季 9–11 月（16:30–18:00）欣賞夕陽！';
+      } else if (text.includes('節慶') || text.includes('媽祖') || text.includes('爵士')) {
+        reply = '台中有兩大代表性節慶：每年約國曆 4 月的「大甲媽祖遶境進香」（大甲鎮瀾宮），以及每年 10 月中旬的「台中爵士音樂節」（草悟道）。';
+      }
+
+      setTimeout(() => {
+        box.innerHTML += `<div class="bg-white border border-stone-200 rounded-xl p-3 mr-4 text-stone-700">${reply}</div>`;
+        box.scrollTop = box.scrollHeight;
+      }, 300);
+
+      input.value = '';
+    }
+  </script>
+</body>
+</html>
